@@ -355,6 +355,64 @@
             font-variant-numeric: tabular-nums;
         }
 
+        .opsz-compare {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+            gap: 1rem;
+        }
+
+        .opsz-panel {
+            background: var(--bg-darker);
+            border-radius: 0.375rem;
+            padding: 1.25rem;
+        }
+
+        .opsz-panel-label {
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+
+        .opsz-panel-text {
+            font-size: 1.125rem;
+            line-height: 1.6;
+            color: var(--text-bright);
+        }
+
+        .opsz-small {
+            font-variation-settings: 'opsz' 10;
+            font-optical-sizing: none;
+        }
+
+        .opsz-text {
+            font-variation-settings: 'opsz' 14;
+            font-optical-sizing: none;
+        }
+
+        .tryit-area {
+            background: var(--bg-darker);
+            border: 1px dashed var(--border);
+            border-radius: 0.375rem;
+            padding: 1.25rem;
+            font-size: 1.125rem;
+            line-height: 1.6;
+            color: var(--text-bright);
+            min-height: 6rem;
+            outline: none;
+            cursor: text;
+        }
+
+        .tryit-area:focus {
+            border-color: var(--accent);
+        }
+
+        .tryit-area:empty::before {
+            content: 'Type here to test the font…';
+            color: var(--text-dim);
+        }
+
         .liga { font-feature-settings: "liga" 1; }
         .dlig { font-feature-settings: "dlig" 1; }
         .frac { font-feature-settings: "frac" 1; }
@@ -611,6 +669,35 @@
                             </div>
                         </div>
                     </div>
+                </div>
+            </div>
+
+            <!-- Optical Size Comparison -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>Optical Size Comparison</h2>
+                </div>
+                <div class="card-body">
+                    <div class="opsz-compare">
+                        <div class="opsz-panel">
+                            <div class="opsz-panel-label">opsz 10 — Small</div>
+                            <div class="opsz-panel-text opsz-small">Handgloves & Rhythms. The quick brown fox jumps over the lazy dog. Typography at small optical sizes demands open counters, generous spacing, and simplified stroke contrast to preserve legibility.</div>
+                        </div>
+                        <div class="opsz-panel">
+                            <div class="opsz-panel-label">opsz 14 — Text</div>
+                            <div class="opsz-panel-text opsz-text">Handgloves & Rhythms. The quick brown fox jumps over the lazy dog. Typography at text optical sizes allows tighter fitting, refined stroke modulation, and more nuanced details in terminals and joins.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Try It -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>Try It</h2>
+                </div>
+                <div class="card-body">
+                    <div class="tryit-area" contenteditable="true" spellcheck="false"></div>
                 </div>
             </div>
 
