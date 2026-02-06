@@ -391,6 +391,60 @@
             font-optical-sizing: none;
         }
 
+        .waterfall-line {
+            display: flex;
+            align-items: baseline;
+            gap: 1rem;
+            padding: 0.35rem 0;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-bright);
+            font-optical-sizing: none;
+        }
+
+        .waterfall-line:last-child {
+            border-bottom: none;
+        }
+
+        .waterfall-size {
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            width: 5rem;
+            flex-shrink: 0;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .feature-toggles {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-top: 0.75rem;
+        }
+
+        .feature-toggle {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.2rem 0.55rem;
+            background: var(--bg-darker);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            cursor: pointer;
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            user-select: none;
+            transition: background 0.15s, border-color 0.15s, color 0.15s;
+        }
+
+        .feature-toggle input {
+            display: none;
+        }
+
+        .feature-toggle.on {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--text-bright);
+        }
+
         .tryit-area {
             background: var(--bg-darker);
             border: 1px dashed var(--border);
@@ -691,13 +745,53 @@
                 </div>
             </div>
 
+            <!-- Size Waterfall -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>Size Waterfall</h2>
+                </div>
+                <div class="card-body">
+                    <div class="waterfall-line" style="font-size:10px;font-variation-settings:'opsz' 10">
+                        <span class="waterfall-size">10px / opsz 10</span>
+                        <span>Handgloves & Rhythms — The quick brown fox jumps over the lazy dog</span>
+                    </div>
+                    <div class="waterfall-line" style="font-size:11px;font-variation-settings:'opsz' 11">
+                        <span class="waterfall-size">11px / opsz 11</span>
+                        <span>Handgloves & Rhythms — The quick brown fox jumps over the lazy dog</span>
+                    </div>
+                    <div class="waterfall-line" style="font-size:12px;font-variation-settings:'opsz' 12">
+                        <span class="waterfall-size">12px / opsz 12</span>
+                        <span>Handgloves & Rhythms — The quick brown fox jumps over the lazy dog</span>
+                    </div>
+                    <div class="waterfall-line" style="font-size:13px;font-variation-settings:'opsz' 13">
+                        <span class="waterfall-size">13px / opsz 13</span>
+                        <span>Handgloves & Rhythms — The quick brown fox jumps over the lazy dog</span>
+                    </div>
+                    <div class="waterfall-line" style="font-size:14px;font-variation-settings:'opsz' 14">
+                        <span class="waterfall-size">14px / opsz 14</span>
+                        <span>Handgloves & Rhythms — The quick brown fox jumps over the lazy dog</span>
+                    </div>
+                </div>
+            </div>
+
             <!-- Try It -->
             <div class="card">
                 <div class="card-header">
                     <h2>Try It</h2>
                 </div>
                 <div class="card-body">
-                    <div class="tryit-area" contenteditable="true" spellcheck="false"></div>
+                    <div class="tryit-area" contenteditable="true" spellcheck="false" id="tryitArea">office flutter difficult 1/2 3/4 7/8 1st 2nd 3rd H₂O CO₂ ABCDEF 0123456789</div>
+                    <div class="feature-toggles" id="featureToggles">
+                        <label class="feature-toggle on" data-feat="liga"><input type="checkbox" checked>liga</label>
+                        <label class="feature-toggle" data-feat="dlig"><input type="checkbox">dlig</label>
+                        <label class="feature-toggle" data-feat="frac"><input type="checkbox">frac</label>
+                        <label class="feature-toggle" data-feat="ordn"><input type="checkbox">ordn</label>
+                        <label class="feature-toggle" data-feat="tnum"><input type="checkbox">tnum</label>
+                        <label class="feature-toggle" data-feat="sups"><input type="checkbox">sups</label>
+                        <label class="feature-toggle" data-feat="subs"><input type="checkbox">subs</label>
+                        <label class="feature-toggle" data-feat="case"><input type="checkbox">case</label>
+                        <label class="feature-toggle" data-feat="ss01"><input type="checkbox">ss01</label>
+                    </div>
                 </div>
             </div>
 
@@ -832,6 +926,30 @@
             sampleText.style.fontOpticalSizing = 'none';
             sampleText.style.fontVariationSettings = `'opsz' ${value}`;
         });
+
+        // OpenType feature toggles
+        const tryitArea = document.getElementById('tryitArea');
+        const toggles = document.querySelectorAll('.feature-toggle');
+        function updateFeatures() {
+            const settings = [];
+            toggles.forEach(t => {
+                const feat = t.dataset.feat;
+                const on = t.querySelector('input').checked;
+                t.classList.toggle('on', on);
+                settings.push(`"${feat}" ${on ? 1 : 0}`);
+            });
+            tryitArea.style.fontFeatureSettings = settings.join(', ');
+        }
+        toggles.forEach(t => {
+            t.addEventListener('click', (e) => {
+                if (e.target.tagName !== 'INPUT') {
+                    const cb = t.querySelector('input');
+                    cb.checked = !cb.checked;
+                }
+                updateFeatures();
+            });
+        });
+        updateFeatures();
 
         // Live viewport / font-size / opsz readout
         const statusLive = document.getElementById('statusLive');
