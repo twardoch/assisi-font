@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assisi Spec UI — Font Inspector</title>
+    <style>
+        @font-face {
+            font-family: 'Assisi Spec UI';
+            src: url('AssisiSpecUI-VF.ttf') format('truetype');
+            font-display: swap;
+        }
+
+        :root {
+            --bg: #1e1e1e;
+            --bg-toolbar: #2d2d2d;
+            --bg-card: #252525;
+            --bg-darker: #1a1a1a;
+            --text: #e4e4e4;
+            --text-dim: #a0a0a0;
+            --text-bright: #ffffff;
+            --border: #3a3a3a;
+            --accent: #0a84ff;
+            --red: #ff453a;
+            --yellow: #ffd60a;
+            --green: #32d74b;
+            --fs: clamp(10px, calc(8.545px + 0.4545vw), 14px);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: var(--fs);
+            font-optical-sizing: auto;
+        }
+
+        body {
+            font-family: 'Assisi Spec UI', system-ui, -apple-system, sans-serif;
+            font-optical-sizing: auto;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .window {
+            max-width: 44rem;
+            margin: 0 auto;
+            background: var(--bg);
+            min-height: 100vh;
+        }
+
+        .traffic-lights {
+            display: flex;
+            gap: 0.5rem;
+            padding: 0.75rem 1rem;
+            background: var(--bg-toolbar);
+        }
+
+        .light {
+            width: 0.75rem;
+            height: 0.75rem;
+            border-radius: 50%;
+        }
+
+        .light.red { background: var(--red); }
+        .light.yellow { background: var(--yellow); }
+        .light.green { background: var(--green); }
+
+        .toolbar {
+            background: var(--bg-toolbar);
+            padding: 0.5rem 1.5rem 0.75rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .toolbar h1 {
+            font-size: 0.8125rem;
+            font-weight: 600;
+            color: var(--text-bright);
+            text-align: center;
+            letter-spacing: 0.01em;
+        }
+
+        .content {
+            padding: 1.5rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+
+        .card-header {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid var(--border);
+            background: var(--bg-toolbar);
+        }
+
+        .card-header h2 {
+            font-size: 0.8125rem;
+            font-weight: 600;
+            color: var(--text-bright);
+            letter-spacing: 0.01em;
+        }
+
+        .card-body {
+            padding: 1rem;
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .row:last-child {
+            border-bottom: none;
+        }
+
+        .row-label {
+            color: var(--text-dim);
+            font-size: 0.9375rem;
+            flex-shrink: 0;
+            margin-right: 1rem;
+        }
+
+        .row-value {
+            color: var(--text-bright);
+            font-size: 0.9375rem;
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+        }
+
+        .feature-item {
+            display: flex;
+            gap: 0.75rem;
+            padding: 0.5rem;
+            background: var(--bg-darker);
+            border-radius: 0.25rem;
+        }
+
+        .feature-tag {
+            font-weight: 600;
+            color: var(--accent);
+            font-variant-numeric: tabular-nums;
+            flex-shrink: 0;
+            font-size: 0.875rem;
+        }
+
+        .feature-desc {
+            color: var(--text-dim);
+            font-size: 0.875rem;
+            line-height: 1.4;
+        }
+
+        .specimen {
+            background: var(--bg-darker);
+            padding: 1.5rem;
+            border-radius: 0.375rem;
+            margin-bottom: 1rem;
+        }
+
+        .specimen-line {
+            margin-bottom: 1.25rem;
+            color: var(--text-bright);
+        }
+
+        .specimen-line:last-child {
+            margin-bottom: 0;
+        }
+
+        .specimen-label {
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.375rem;
+        }
+
+        .specimen-text {
+            font-size: 1.125rem;
+            line-height: 1.5;
+        }
+
+        .specimen-alphabet {
+            font-size: 1rem;
+            letter-spacing: 0.025em;
+        }
+
+        .feature-demo {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-top: 0.5rem;
+        }
+
+        .feature-demo-item {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .slider-control {
+            background: var(--bg-darker);
+            padding: 1.25rem;
+            border-radius: 0.375rem;
+        }
+
+        .slider-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .slider-label {
+            font-size: 0.8125rem;
+            font-weight: 600;
+            color: var(--text-bright);
+        }
+
+        .slider-value {
+            font-size: 1rem;
+            color: var(--accent);
+            font-variant-numeric: tabular-nums;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            height: 0.25rem;
+            background: var(--border);
+            border-radius: 0.125rem;
+            outline: none;
+            -webkit-appearance: none;
+            margin-bottom: 1rem;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 1rem;
+            height: 1rem;
+            border-radius: 50%;
+            background: var(--accent);
+            cursor: pointer;
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 1rem;
+            height: 1rem;
+            border-radius: 50%;
+            background: var(--accent);
+            cursor: pointer;
+            border: none;
+        }
+
+        .slider-sample {
+            padding: 1rem;
+            background: var(--bg);
+            border-radius: 0.25rem;
+            margin-bottom: 0.75rem;
+            font-size: 1.125rem;
+            line-height: 1.6;
+            color: var(--text-bright);
+        }
+
+        .slider-controls {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        button {
+            padding: 0.375rem 0.75rem;
+            background: var(--bg-toolbar);
+            border: 1px solid var(--border);
+            border-radius: 0.25rem;
+            color: var(--text);
+            font-family: inherit;
+            font-size: 0.8125rem;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        button:hover {
+            background: var(--border);
+        }
+
+        button.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--text-bright);
+        }
+
+        .console {
+            background: var(--bg-darker);
+            padding: 1rem;
+            border-radius: 0.375rem;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .console-line {
+            display: flex;
+            gap: 0.75rem;
+            padding: 0.25rem 0;
+            font-size: 0.875rem;
+            line-height: 1.5;
+        }
+
+        .console-time {
+            color: var(--text-dim);
+            flex-shrink: 0;
+        }
+
+        .console-msg {
+            color: var(--text);
+        }
+
+        .console-highlight {
+            color: var(--accent);
+        }
+
+        .status-bar {
+            background: var(--bg-toolbar);
+            border-top: 1px solid var(--border);
+            padding: 0.5rem 1.5rem;
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            text-align: center;
+        }
+
+        .liga { font-feature-settings: "liga" 1; }
+        .dlig { font-feature-settings: "dlig" 1; }
+        .frac { font-feature-settings: "frac" 1; }
+        .ordn { font-feature-settings: "ordn" 1; }
+    </style>
+</head>
+<body>
+    <div class="window">
+        <div class="traffic-lights">
+            <div class="light red"></div>
+            <div class="light yellow"></div>
+            <div class="light green"></div>
+        </div>
+
+        <div class="toolbar">
+            <h1>Assisi Spec UI — Font Inspector</h1>
+        </div>
+
+        <div class="content">
+            <!-- Font Information -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>Font Information</h2>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="row-label">Family Name</div>
+                        <div class="row-value">Assisi Spec UI</div>
+                    </div>
+                    <div class="row">
+                        <div class="row-label">Version</div>
+                        <div class="row-value">1.011</div>
+                    </div>
+                    <div class="row">
+                        <div class="row-label">Designer</div>
+                        <div class="row-value">Alistair McCready</div>
+                    </div>
+                    <div class="row">
+                        <div class="row-label">Manufacturer</div>
+                        <div class="row-value">Monolith</div>
+                    </div>
+                    <div class="row">
+                        <div class="row-label">License</div>
+                        <div class="row-value">SIL Open Font License v1.1</div>
+                    </div>
+                    <div class="row">
+                        <div class="row-label">Total Glyphs</div>
+                        <div class="row-value">561</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Variable Axes -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>Variable Axes</h2>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="row-label">Axis Tag</div>
+                        <div class="row-value">opsz (Optical Size)</div>
+                    </div>
+                    <div class="row">
+                        <div class="row-label">Range</div>
+                        <div class="row-value">10.0 – 14.0</div>
+                    </div>
+                    <div class="row">
+                        <div class="row-label">Default Value</div>
+                        <div class="row-value">14.0</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Named Instances -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>Named Instances</h2>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="row-label">Small</div>
+                        <div class="row-value">opsz: 10</div>
+                    </div>
+                    <div class="row">
+                        <div class="row-label">Text / Regular</div>
+                        <div class="row-value">opsz: 14</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STAT Table -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>STAT Table Entries</h2>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="row-label">Small</div>
+                        <div class="row-value">10.0 (range: 10.0–12.0)</div>
+                    </div>
+                    <div class="row">
+                        <div class="row-label">Text</div>
+                        <div class="row-value">14.0 (range: 12.0–14.0)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- OpenType Features -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>OpenType Features</h2>
+                </div>
+                <div class="card-body">
+                    <div class="feature-grid">
+                        <div class="feature-item">
+                            <div class="feature-tag">aalt</div>
+                            <div class="feature-desc">Access All Alternates</div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-tag">case</div>
+                            <div class="feature-desc">Case-Sensitive Forms</div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-tag">ccmp</div>
+                            <div class="feature-desc">Glyph Composition</div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-tag">dlig</div>
+                            <div class="feature-desc">Discretionary Ligatures</div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-tag">dnom</div>
+                            <div class="feature-desc">Denominators</div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-tag">frac</div>
+                            <div class="feature-desc">Fractions</div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-tag">liga</div>
+                            <div class="feature-desc">Standard Ligatures</div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-tag">locl</div>
+                            <div class="feature-desc">Localized Forms</div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-tag">numr</div>
+                            <div class="feature-desc">Numerators</div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-tag">ordn</div>
+                            <div class="feature-desc">Ordinals</div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-tag">pnum</div>
+                            <div class="feature-desc">Proportional Numerals</div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-tag">sinf</div>
+                            <div class="feature-desc">Scientific Inferiors</div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-tag">ss01</div>
+                            <div class="feature-desc">Stylistic Set 1</div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-tag">subs</div>
+                            <div class="feature-desc">Subscript</div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-tag">sups</div>
+                            <div class="feature-desc">Superscript</div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-tag">tnum</div>
+                            <div class="feature-desc">Tabular Numerals</div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-tag">kern</div>
+                            <div class="feature-desc">Kerning (GPOS)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Optical Size Control -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>Optical Size Control</h2>
+                </div>
+                <div class="card-body">
+                    <div class="slider-control">
+                        <div class="slider-header">
+                            <div class="slider-label">Manual Override</div>
+                            <div class="slider-value" id="opszValue">14.0</div>
+                        </div>
+                        <input type="range" id="opszSlider" min="10" max="14" step="0.1" value="14">
+                        <div class="slider-sample" id="sampleText">
+                            The quick brown fox jumps over the lazy dog. Assisi Spec UI is designed for interface text across a range of optical sizes, optimized for clarity and legibility at small sizes while maintaining elegant proportions at larger settings.
+                        </div>
+                        <div class="slider-controls">
+                            <button id="autoBtn" class="active">Auto (Viewport-Responsive)</button>
+                            <button id="manualBtn">Manual</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Type Specimen -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>Type Specimen</h2>
+                </div>
+                <div class="card-body">
+                    <div class="specimen">
+                        <div class="specimen-line">
+                            <div class="specimen-label">Paragraph Sample</div>
+                            <div class="specimen-text">
+                                Typography exists to honor content. The typeface serves the text, making it accessible, inviting, and clear. Assisi Spec UI balances technical precision with humanist warmth, designed for extended reading in user interfaces.
+                            </div>
+                        </div>
+                        <div class="specimen-line">
+                            <div class="specimen-label">Uppercase</div>
+                            <div class="specimen-alphabet">ABCDEFGHIJKLMNOPQRSTUVWXYZ</div>
+                        </div>
+                        <div class="specimen-line">
+                            <div class="specimen-label">Lowercase</div>
+                            <div class="specimen-alphabet">abcdefghijklmnopqrstuvwxyz</div>
+                        </div>
+                        <div class="specimen-line">
+                            <div class="specimen-label">Numerals & Punctuation</div>
+                            <div class="specimen-alphabet">0123456789 .,;:!?'"()[]{}/@#$%&*</div>
+                        </div>
+                    </div>
+
+                    <div class="specimen">
+                        <div class="specimen-line">
+                            <div class="specimen-label">Standard Ligatures (liga)</div>
+                            <div class="specimen-text liga">
+                                office affidavit flutter difficult fi fl ff ffi ffl
+                            </div>
+                        </div>
+                        <div class="specimen-line">
+                            <div class="specimen-label">Fractions (frac)</div>
+                            <div class="specimen-text frac">
+                                1/2 1/4 3/4 1/8 3/8 5/8 7/8 1/3 2/3
+                            </div>
+                        </div>
+                        <div class="specimen-line">
+                            <div class="specimen-label">Ordinals (ordn)</div>
+                            <div class="specimen-text ordn">
+                                1st 2nd 3rd 4th 5th 10th 21st 100th
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Document Settings -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>Document Settings</h2>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="row-label">Font Size</div>
+                        <div class="row-value">14.0 pt</div>
+                    </div>
+                    <div class="row">
+                        <div class="row-label">Line Spacing</div>
+                        <div class="row-value">1.5</div>
+                    </div>
+                    <div class="row">
+                        <div class="row-label">Paragraph Spacing</div>
+                        <div class="row-value">12.0 pt</div>
+                    </div>
+                    <div class="row">
+                        <div class="row-label">Letter Spacing</div>
+                        <div class="row-value">0.0 em</div>
+                    </div>
+                    <div class="row">
+                        <div class="row-label">Tracking</div>
+                        <div class="row-value">0</div>
+                    </div>
+                    <div class="row">
+                        <div class="row-label">Baseline Grid</div>
+                        <div class="row-value">4.0 pt</div>
+                    </div>
+                    <div class="row">
+                        <div class="row-label">Hyphenation</div>
+                        <div class="row-value">Auto</div>
+                    </div>
+                    <div class="row">
+                        <div class="row-label">Widow/Orphan Control</div>
+                        <div class="row-value">Enabled</div>
+                    </div>
+                    <div class="row">
+                        <div class="row-label">Justification</div>
+                        <div class="row-value">Left</div>
+                    </div>
+                    <div class="row">
+                        <div class="row-label">Optical Sizing</div>
+                        <div class="row-value">Auto</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Font Loading Console -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>Font Loading Log</h2>
+                </div>
+                <div class="card-body">
+                    <div class="console">
+                        <div class="console-line">
+                            <div class="console-time">[19:04:12.043]</div>
+                            <div class="console-msg">Initializing font inspector...</div>
+                        </div>
+                        <div class="console-line">
+                            <div class="console-time">[19:04:12.089]</div>
+                            <div class="console-msg">Font loaded: <span class="console-highlight">AssisiSpecUI-VF.ttf</span> (234 KB)</div>
+                        </div>
+                        <div class="console-line">
+                            <div class="console-time">[19:04:12.127]</div>
+                            <div class="console-msg">Variable axis registered: <span class="console-highlight">opsz</span> 10.0–14.0</div>
+                        </div>
+                        <div class="console-line">
+                            <div class="console-time">[19:04:12.154]</div>
+                            <div class="console-msg">Named instances loaded: <span class="console-highlight">2</span> (Small, Text)</div>
+                        </div>
+                        <div class="console-line">
+                            <div class="console-time">[19:04:12.189]</div>
+                            <div class="console-msg">OpenType features detected: <span class="console-highlight">16 GSUB</span>, <span class="console-highlight">1 GPOS</span></div>
+                        </div>
+                        <div class="console-line">
+                            <div class="console-time">[19:04:12.221]</div>
+                            <div class="console-msg">Optical sizing: <span class="console-highlight">auto</span></div>
+                        </div>
+                        <div class="console-line">
+                            <div class="console-time">[19:04:12.268]</div>
+                            <div class="console-msg">Viewport-responsive scaling active: 320px→10pt, 1200px→14pt</div>
+                        </div>
+                        <div class="console-line">
+                            <div class="console-time">[19:04:12.305]</div>
+                            <div class="console-msg">Font rendering complete. Glyphs: <span class="console-highlight">561</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="status-bar">
+            Assisi Spec UI v1.011 • Monolith • SIL Open Font License v1.1
+        </div>
+    </div>
+
+    <script>
+        const slider = document.getElementById('opszSlider');
+        const valueDisplay = document.getElementById('opszValue');
+        const sampleText = document.getElementById('sampleText');
+        const autoBtn = document.getElementById('autoBtn');
+        const manualBtn = document.getElementById('manualBtn');
+        let isAuto = true;
+
+        slider.addEventListener('input', (e) => {
+            const value = parseFloat(e.target.value);
+            valueDisplay.textContent = value.toFixed(1);
+            if (!isAuto) {
+                sampleText.style.fontVariationSettings = `'opsz' ${value}`;
+            }
+        });
+
+        autoBtn.addEventListener('click', () => {
+            isAuto = true;
+            autoBtn.classList.add('active');
+            manualBtn.classList.remove('active');
+            sampleText.style.fontVariationSettings = '';
+            sampleText.style.fontOpticalSizing = 'auto';
+        });
+
+        manualBtn.addEventListener('click', () => {
+            isAuto = false;
+            manualBtn.classList.add('active');
+            autoBtn.classList.remove('active');
+            const value = parseFloat(slider.value);
+            sampleText.style.fontOpticalSizing = 'none';
+            sampleText.style.fontVariationSettings = `'opsz' ${value}`;
+        });
+    </script>
+</body>
+</html>
