@@ -1,4 +1,5 @@
 *~
+.omc/
 venv
 venv-test
 build.stamp
