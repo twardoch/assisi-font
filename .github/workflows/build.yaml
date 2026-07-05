@@ -22,7 +22,7 @@ jobs:
       with:
         python-version: "3.11"
     - name: Setup fontspector
-      uses: fonttools/setup-fontspector@main
+      uses: fonttools/setup-fontspector@d53404291dc78a5a41cf76ea48e1d13a731fb812 # main (pinned; repo has no release tags)
       env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     - name: Install toolset

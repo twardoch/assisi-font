@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 
-# This script is run by the user using `make customize` after the repository
-# is cloned. If you are reading this because `make customize` failed,
-# skip down to the section headed "INITIALIZATION STEPS".
+# Run this script with `make customize` right after cloning the repository.
+# It sets up your specific font project by replacing template URLs and pinning dependencies.
+# If `make customize` fails, check the "INITIALIZATION STEPS" section below to do it by hand.
 
 from sh import git
 import datetime
@@ -57,13 +57,10 @@ if owner == BASE_OWNER and reponame == BASE_REPONAME:
 
 # INITIALIZATION STEPS
 
-# First, the README file contains URLs to pages in the `gh-pages` branch of the
-# repo. When initially cloned, these URLs will point to the
-# googlefonts/Unified-Font-Repository itself. But downstream users want links
-# and badges about their own font, not ours! So any URLs need to be adjusted to
-# refer to the end user's repository.
-
-# We will also pin the dependencies so future builds are reproducible.
+# We need to swap the template's URLs for your actual repository URLs.
+# For example, the README points to pages in the template's `gh-pages` branch.
+# We change those to point to your repository's pages.
+# We also pin your Python dependencies to ensure builds stay reproducible.
 
 readme = open("README.md").read()
 ghpages_url = web_url(owner, reponame)
@@ -72,8 +69,7 @@ project_url = repo_url(owner, reponame)
 print("Fixing URLs:", web_url(BASE_OWNER, BASE_REPONAME), "->", ghpages_url)
 
 readme = readme.replace(web_url(BASE_OWNER, BASE_REPONAME), ghpages_url)
-# In the badges, the URLs to github.io are URL-encoded as they
-# are passed to shields.io.
+# Badges use URL-encoded links for shields.io. We update those too.
 readme = readme.replace(
     quote(web_url(BASE_OWNER, BASE_REPONAME), safe=""),
     quote(web_url(owner, reponame), safe=""),
@@ -87,7 +83,8 @@ with open("README.md", "w") as fh:
 
 git.add("README.md")
 
-# Fix the OFL
+# Fix the OFL (Open Font License)
+# We fetch the latest OFL template and inject your project's copyright line.
 year = datetime.date.today().year
 title = reponame.title()
 copyright = f"Copyright {year} The {title} Project Authors ({project_url})\n"
@@ -102,13 +99,14 @@ with open("OFL.txt", "w") as fh:
 git.add("OFL.txt")
 
 # Pin the dependencies
+# This freezes exactly what you have installed so CI won't break on future package updates.
 print("Pinning dependencies")
 dependencies = subprocess.check_output(["pip", "freeze"])
 with open("requirements.txt", "wb") as dependency_file:
     dependency_file.write(dependencies)
 git.add("requirements.txt")
 
-# Did anything change?
+# Did anything change? Commit and push if we modified files.
 result = git.status("--porcelain")
 if any(line.startswith("M ") for line in result.splitlines()):
     git.commit("-m", "Customize repository")

@@ -12,6 +12,10 @@ master_ufo
 instance_ufos
 .ninja_log
 build.ninja
+out/
+
+# FontLab / editor autosave backups (timestamped .vfj copies)
+*.backup/
 
 # OS generated files #
 ######################

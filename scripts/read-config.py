@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-# Yes, this is a Bad YAML Parser, but at this stage we are not in the
-# venv and do not know what modules the user has available, so for
-# maximum compatibility, we are just assuming a plain Python distribution.
+# Parses `sources/config.yaml` without using external YAML libraries like PyYAML.
+# Why a bad parser? When this runs early in the build process, we aren't in a virtual environment yet,
+# so we rely strictly on the standard library to guarantee execution anywhere.
 import argparse
 import re
 import sys
@@ -9,8 +9,8 @@ import os
 
 parser = argparse.ArgumentParser()
 group = parser.add_mutually_exclusive_group(required=True)
-group.add_argument("--sources", action="store_true")
-group.add_argument("--family", action="store_true")
+group.add_argument("--sources", action="store_true", help="Print the list of source files.")
+group.add_argument("--family", action="store_true", help="Print the font family name.")
 args = parser.parse_args()
 
 with open(os.path.join("sources", "config.yaml")) as config:
@@ -25,6 +25,7 @@ if args.family:
         print("Could not determine family name from config file!")
         sys.exit(1)
 
+# A barebones state machine to parse a simple YAML list under `sources:`
 toggle = False
 sources = []
 for line in data.splitlines():
@@ -36,7 +37,9 @@ for line in data.splitlines():
         if m:
             sources.append("sources/" + m[1])
         else:
+            # We hit a line that isn't part of the list. Stop reading list items.
             toggle = False
+
 if sources:
     print(" ".join(sources))
     sys.exit(0)
