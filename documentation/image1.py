@@ -25,7 +25,9 @@ GRID_VIEW = False  # Set to True to overlay a visual alignment grid
 
 # Handle the "--output" flag
 parser = argparse.ArgumentParser()
-parser.add_argument("--output", metavar="PNG", help="Filepath to save the generated PNG")
+parser.add_argument(
+    "--output", metavar="PNG", help="Filepath to save the generated PNG"
+)
 args = parser.parse_args()
 
 # Load the target font to extract metadata
@@ -104,7 +106,7 @@ def draw_auxiliary_text():
     POS_BOTTOM_LEFT = (MARGIN, MARGIN)
     POS_BOTTOM_RIGHT = (WIDTH - MARGIN * 0.95, MARGIN)
     URL_AND_HASH = (MY_URL + "at commit " + MY_HASH).replace("\n", " ")
-    
+
     text(FONT_NAME, POS_TOP_LEFT, align="left")
     text(FONT_VERSION, POS_TOP_RIGHT, align="right")
     text(URL_AND_HASH, POS_BOTTOM_LEFT, align="left")
@@ -116,6 +118,6 @@ if __name__ == "__main__":
     draw_main_text()
     draw_divider_lines()
     draw_auxiliary_text()
-    
+
     saveImage(args.output)
     print("DrawBot: Done")

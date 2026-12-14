@@ -9,7 +9,9 @@ import os
 
 parser = argparse.ArgumentParser()
 group = parser.add_mutually_exclusive_group(required=True)
-group.add_argument("--sources", action="store_true", help="Print the list of source files.")
+group.add_argument(
+    "--sources", action="store_true", help="Print the list of source files."
+)
 group.add_argument("--family", action="store_true", help="Print the font family name.")
 args = parser.parse_args()
 
